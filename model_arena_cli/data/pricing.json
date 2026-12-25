@@ -1,0 +1,192 @@
+{
+  "schema": "arena-pricing-v1",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "updated_at": "2026-12-25",
+  "notes": "Standard, synchronous list prices only. Each entry records how it was obtained (verified + source_url + fetched_at). Models flagged verified=false are either synthetic (mock provider) or indicative and MUST be confirmed on the vendor's pricing page. Long-context tiers, batch/fast modes, regional uplifts and cache-write prices are not modelled. Override or add models with --pricing pricing.local.json.",
+  "entries": [
+    {
+      "provider": "grok",
+      "model": "grok-4.7",
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 6.0,
+      "cached_input_per_mtok": null,
+      "verified": true,
+      "source_url": "https://docs.x.ai/docs/models",
+      "fetched_at": "2026-12-25",
+      "source_note": "xAI docs models page ('Last updated December 7, 2026'): Grok 4.7 input $2.00 / 1M tokens, output $6.00 / 1M tokens, 500k context. Cached-input price is not listed on that page (null = unknown, billed at input rate)."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.3-astra",
+      "input_per_mtok": 8.0,
+      "output_per_mtok": 40.0,
+      "cached_input_per_mtok": 0.4,
+      "verified": true,
+      "source_url": "https://platform.openai.com/docs/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "OpenAI API pricing (Standard, Short context <= 272k input tokens). Long context (>272k input) is 2x input and 1.5x output — not modelled here."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "cached_input_per_mtok": 0.1,
+      "verified": true,
+      "source_url": "https://platform.openai.com/docs/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "OpenAI API pricing (Standard, Short context <= 272k input tokens). Long context rates differ."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "input_per_mtok": 1.0,
+      "output_per_mtok": 5.0,
+      "cached_input_per_mtok": 0.05,
+      "verified": true,
+      "source_url": "https://platform.openai.com/docs/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "OpenAI API pricing (Standard, Short context <= 272k input tokens). Long context rates differ."
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "cached_input_per_mtok": 0.01,
+      "verified": true,
+      "source_url": "https://platform.openai.com/docs/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "OpenAI API pricing (Standard, Short context <= 272k input tokens). Long context rates differ."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-fable-5.2",
+      "input_per_mtok": 8.0,
+      "output_per_mtok": 40.0,
+      "cached_input_per_mtok": 0.2,
+      "verified": true,
+      "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "Anthropic model pricing: Fable 5.2 input $8 / MTok, output $40 / MTok, cache hits & refreshes $0.20 / MTok. Cache writes (5m $10, 1h $16) not modelled."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-opus-5.6",
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "cached_input_per_mtok": 0.2,
+      "verified": true,
+      "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "Anthropic model pricing: Opus 5.6 input $4 / MTok, output $20 / MTok, cache hits & refreshes $0.20 / MTok."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5.6",
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0,
+      "cached_input_per_mtok": 0.1,
+      "verified": true,
+      "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "Anthropic model pricing: Sonnet 5.6 input $2 / MTok, output $10 / MTok, cache hits & refreshes $0.10 / MTok."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5.5",
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5,
+      "cached_input_per_mtok": 0.01,
+      "verified": true,
+      "source_url": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+      "fetched_at": "2026-12-25",
+      "source_note": "Anthropic pricing: Haiku 5.5 $0.10 / $0.50 per MTok for prompts up to 100,000 tokens; prompts over 100k tokens are $0.50 / $2.50 (not modelled). Cache hits $0.01 / MTok."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-frontier",
+      "input_per_mtok": 8.0,
+      "output_per_mtok": 32.0,
+      "cached_input_per_mtok": 2.0,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-strong",
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 16.0,
+      "cached_input_per_mtok": 1.0,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-mid",
+      "input_per_mtok": 1.0,
+      "output_per_mtok": 4.0,
+      "cached_input_per_mtok": 0.25,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-mid-plus",
+      "input_per_mtok": 2.5,
+      "output_per_mtok": 10.0,
+      "cached_input_per_mtok": 0.625,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider. Same quality tier as mock-mid at a higher price — demonstrates Pareto dominance."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-fast",
+      "input_per_mtok": 0.25,
+      "output_per_mtok": 1.0,
+      "cached_input_per_mtok": 0.0625,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-cheap",
+      "input_per_mtok": 0.05,
+      "output_per_mtok": 0.2,
+      "cached_input_per_mtok": 0.0125,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    },
+    {
+      "provider": "mock",
+      "model": "mock-weak",
+      "input_per_mtok": 0.03,
+      "output_per_mtok": 0.1,
+      "cached_input_per_mtok": 0.0075,
+      "verified": false,
+      "synthetic": true,
+      "source_url": null,
+      "fetched_at": "2026-12-25",
+      "source_note": "SYNTHETIC price for the offline mock provider (not a real product)."
+    }
+  ]
+}

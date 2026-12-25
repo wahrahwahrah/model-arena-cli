@@ -1,0 +1,532 @@
+{
+  "name": "candidate",
+  "version": "1.0",
+  "description": "Variant of the default suite used to demonstrate `arena diff`: code_syntax_duration is harder for the good tier, regex_bullets is easier for the partial tier.",
+  "defaults": {
+    "temperature": 0.0,
+    "max_tokens": 400
+  },
+  "tasks": [
+    {
+      "id": "math_chain",
+      "category": "math",
+      "prompt": "A store sells pens at $3 each. Mina buys 4 pens and pays with a $20 bill. She then spends $3 of her change on a stamp. How much money does she have left? Answer with just the number.",
+      "grader": {
+        "type": "numeric_tolerance",
+        "expected": 5,
+        "tolerance": 0.01
+      },
+      "mock": {
+        "answers": {
+          "correct": "5",
+          "wrong": "8"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "correct"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "math_discount",
+      "category": "math",
+      "prompt": "A jacket costs $60. It is discounted by 10%, and then a $6 coupon is applied to the discounted price. What is the final price? Answer with the number only.",
+      "grader": {
+        "type": "numeric_tolerance",
+        "expected": 48,
+        "tolerance": 0.01
+      },
+      "mock": {
+        "answers": {
+          "correct": "48",
+          "wrong": "54"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "correct"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "exact_flag",
+      "category": "instruction",
+      "prompt": "Reply with exactly one word, TRUE or FALSE: is 91 a prime number?",
+      "grader": {
+        "type": "exact",
+        "expected": "FALSE"
+      },
+      "mock": {
+        "answers": {
+          "correct": "FALSE",
+          "wrong": "TRUE"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "correct"
+        }
+      },
+      "max_tokens": 10
+    },
+    {
+      "id": "numeric_percent",
+      "category": "math",
+      "prompt": "A widget's price rises from $80 to $90. What is the percentage increase? Answer with the number followed by a percent sign (for example: 7.5%).",
+      "grader": {
+        "type": "numeric_tolerance",
+        "expected": 12.5,
+        "tolerance": 0.01,
+        "percent": true
+      },
+      "mock": {
+        "answers": {
+          "correct": "12.5%",
+          "wrong": "10%"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "regex_order_id",
+      "category": "extraction",
+      "prompt": "From the message below extract the order id. Reply with the id only (format ORD-#####), nothing else.\n\nMessage: 'Your order ORD-48213 was shipped on 2026-11-02.'",
+      "grader": {
+        "type": "regex",
+        "pattern": "ORD-\\d{5}",
+        "full_match": true
+      },
+      "mock": {
+        "answers": {
+          "correct": "ORD-48213",
+          "wrong": "ORD-4821"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 20
+    },
+    {
+      "id": "contains_limits",
+      "category": "knowledge",
+      "prompt": "In two short sentences explain what an HTTP timeout is and how many attempts a simple retry policy should allow. You must include the word 'timeout' and the number 3.",
+      "grader": {
+        "type": "contains",
+        "all": [
+          "timeout",
+          "3"
+        ],
+        "any": [
+          "retry",
+          "attempt"
+        ],
+        "case_sensitive": false
+      },
+      "mock": {
+        "answers": {
+          "correct": "A timeout bounds how long a client waits for a response before giving up. A simple retry policy should allow at most 3 attempts in total.",
+          "wrong": "Retries happen after a failure and should be handled by the server."
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "correct",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "json_extract",
+      "category": "extraction",
+      "prompt": "From the text extract the name (string), age (integer) and hobbies (array of strings). Return only a JSON object with exactly these keys: name, age, hobbies.\n\nText: 'Alice, 30, enjoys photography, hiking and chess.'",
+      "grader": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "required": [
+            "name",
+            "age",
+            "hobbies"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "equals": "Alice"
+            },
+            "age": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 30
+            },
+            "hobbies": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "mock": {
+        "answers": {
+          "correct": "{\"name\": \"Alice\", \"age\": 30, \"hobbies\": [\"photography\", \"hiking\", \"chess\"]}",
+          "wrong": "{\"name\": \"Alice\", \"age\": \"30\", \"hobbies\": []}"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "json_classify",
+      "category": "extraction",
+      "prompt": "Classify the sentiment of this review as positive, negative or neutral and give a confidence between 0 and 1. Return only JSON: {\"sentiment\": ..., \"confidence\": ...}\n\nReview: 'The battery died within a day.'",
+      "grader": {
+        "type": "json_schema",
+        "schema": {
+          "type": "object",
+          "required": [
+            "sentiment",
+            "confidence"
+          ],
+          "properties": {
+            "sentiment": {
+              "type": "string",
+              "enum": [
+                "positive",
+                "negative",
+                "neutral"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "mock": {
+        "answers": {
+          "correct": "{\"sentiment\": \"negative\", \"confidence\": 0.95}",
+          "wrong": "{\"sentiment\": \"negative\", \"confidence\": 1.5}"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "code_syntax_dedupe",
+      "category": "code",
+      "prompt": "Write a Python function `dedupe(items)` that removes duplicates while preserving order, using only the standard library. Return only Python code.",
+      "grader": {
+        "type": "code_syntax",
+        "language": "python",
+        "must_contain_symbols": [
+          "dedupe"
+        ]
+      },
+      "mock": {
+        "answers": {
+          "correct": "def dedupe(items):\n    \"\"\"Remove duplicates while keeping first-seen order.\"\"\"\n    seen = set()\n    out = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            out.append(item)\n    return out\n",
+          "wrong": "def dedupe(items):\n    return list(set(items)\n"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "code_syntax_duration",
+      "category": "code",
+      "prompt": "Write a Python function `parse_iso_duration(text)` that converts strings like 'PT1H30M' or 'PT45M' into a total number of minutes (int). Handle hours (H) and minutes (M) only, using only the standard library. Return only Python code.",
+      "grader": {
+        "type": "code_syntax",
+        "language": "python",
+        "must_contain_symbols": [
+          "parse_iso_duration"
+        ]
+      },
+      "mock": {
+        "answers": {
+          "correct": "import re\n\n\ndef parse_iso_duration(text):\n    \"\"\"Convert a PTxHyM duration to minutes.\"\"\"\n    match = re.fullmatch(r\"PT(?:(\\d+)H)?(?:(\\d+)M)?\", text.strip())\n    if not match:\n        raise ValueError(text)\n    hours = int(match.group(1) or 0)\n    minutes = int(match.group(2) or 0)\n    return hours * 60 + minutes\n",
+          "wrong": "def parse_iso_duration(text)\n    return 60\n"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "wrong",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "regex_bullets",
+      "category": "instruction",
+      "prompt": "List exactly three benefits of writing unit tests as a Markdown bullet list. Every line must start with '- '. Do not add a title or anything else.",
+      "grader": {
+        "type": "regex",
+        "pattern": "(?m)^-\\s+\\S.*$",
+        "min_matches": 3
+      },
+      "mock": {
+        "answers": {
+          "correct": "- Catches regressions early\n- Documents intended behaviour\n- Makes refactoring safer",
+          "wrong": "1. Catches regressions\n2. Documents behaviour\n3. Safer refactoring"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "correct",
+          "partial": "correct",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 120
+    },
+    {
+      "id": "weighted_sql",
+      "category": "sql",
+      "prompt": "Write a single SQL query returning customer email and total spend for customers with more than 3 orders. Tables: customers(id, email), orders(id, customer_id, amount). Return only SQL.",
+      "grader": {
+        "type": "weighted_composite",
+        "pass_threshold": 0.9,
+        "components": [
+          {
+            "weight": 0.4,
+            "grader": {
+              "type": "contains",
+              "all": [
+                "SELECT",
+                "customers",
+                "orders",
+                "GROUP BY"
+              ]
+            }
+          },
+          {
+            "weight": 0.4,
+            "grader": {
+              "type": "regex",
+              "pattern": "HAVING\\s+COUNT\\s*\\(",
+              "flags": [
+                "i"
+              ]
+            }
+          },
+          {
+            "weight": 0.2,
+            "grader": {
+              "type": "contains",
+              "all": [
+                "SUM"
+              ],
+              "none": [
+                "DELETE",
+                "DROP"
+              ]
+            }
+          }
+        ]
+      },
+      "mock": {
+        "answers": {
+          "correct": "SELECT c.email, SUM(o.amount) AS total_spend\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.email\nHAVING COUNT(o.id) > 3;",
+          "wrong": "SELECT c.email, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.email;"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "wrong",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "numeric_explain",
+      "category": "math",
+      "prompt": "A shop sells 3 items for $7.50 each. A 20% discount applies to the total. Explain briefly, then end your answer with a line 'Final: <number>' giving the discounted total.",
+      "grader": {
+        "type": "weighted_composite",
+        "pass_threshold": 0.9,
+        "components": [
+          {
+            "weight": 0.5,
+            "grader": {
+              "type": "numeric_tolerance",
+              "expected": 18,
+              "tolerance": 0.01,
+              "extract": "last"
+            }
+          },
+          {
+            "weight": 0.25,
+            "grader": {
+              "type": "contains",
+              "all": [
+                "Final:"
+              ]
+            }
+          },
+          {
+            "weight": 0.25,
+            "grader": {
+              "type": "contains",
+              "any": [
+                "discount"
+              ]
+            }
+          }
+        ]
+      },
+      "mock": {
+        "answers": {
+          "correct": "3 items at $7.50 total $22.50. A 20% discount removes $4.50.\nFinal: 18",
+          "wrong": "3 items at $7.50 total $22.50.\nFinal: 22.50"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "correct",
+          "good": "wrong",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "json_schema_array",
+      "category": "instruction",
+      "prompt": "Produce a JSON array of exactly 3 objects. Each object must have the keys 'id' (integer from 1 to 3) and 'enabled' (boolean). Return only JSON.",
+      "grader": {
+        "type": "json_schema",
+        "schema": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "enabled"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "mock": {
+        "answers": {
+          "correct": "[{\"id\": 1, \"enabled\": true}, {\"id\": 2, \"enabled\": false}, {\"id\": 3, \"enabled\": true}]",
+          "wrong": "{\"id\": 1, \"enabled\": true}"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "wrong",
+          "good": "wrong",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 400
+    },
+    {
+      "id": "code_syntax_class",
+      "category": "code",
+      "prompt": "Implement a Python class `RateLimiter` with `__init__(self, limit)` storing the limit and a method `allow(self, key) -> bool` that allows at most `limit` calls per key. Return only Python code.",
+      "grader": {
+        "type": "code_syntax",
+        "language": "python",
+        "must_contain_symbols": [
+          "RateLimiter",
+          "allow"
+        ]
+      },
+      "mock": {
+        "answers": {
+          "correct": "from collections import defaultdict\n\n\nclass RateLimiter:\n    \"\"\"Fixed-window per-key limiter.\"\"\"\n\n    def __init__(self, limit):\n        self.limit = limit\n        self.counts = defaultdict(int)\n\n    def allow(self, key):\n        if self.counts[key] >= self.limit:\n            return False\n        self.counts[key] += 1\n        return True\n",
+          "wrong": "class RateLimiter:\n  def __init__(self, limit):\n    self.limit = limit\n   def allow(self, key):\n    return True\n"
+        },
+        "tiers": {
+          "perfect": "correct",
+          "accurate": "wrong",
+          "good": "wrong",
+          "partial": "wrong",
+          "basic": "wrong",
+          "weak": "wrong"
+        }
+      },
+      "max_tokens": 500
+    }
+  ]
+}

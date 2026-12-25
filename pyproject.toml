@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-arena-cli"
+version = "0.1.0"
+description = "Benchmark and trace-replay CLI that compares Grok / OpenAI / Anthropic / any OpenAI-compatible endpoint on tokens, cost, latency (TTFT + total) and accuracy — with Pareto frontier analysis, routing simulation and CI quality gates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Seokjong Yoon" }]
+keywords = ["llm", "benchmark", "pareto", "grok", "openai", "anthropic", "evaluation", "routing", "cost"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+arena = "model_arena_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["model_arena_cli*"]
+
+[tool.setuptools.package-data]
+model_arena_cli = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
